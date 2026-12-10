@@ -1,0 +1,51 @@
+name: Web build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+env:
+  RENPY_VERSION: "8.5.2"  # match the version you use
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Download Ren'Py and web support
+        run: |
+          cd "$RUNNER_TEMP"
+          base="https://www.renpy.org/dl/$RENPY_VERSION"
+          curl -fL "$base/renpy-$RENPY_VERSION-sdk.tar.bz2" -o sdk.tar.bz2
+          curl -fL "$base/renpy-$RENPY_VERSION-web.zip" -o web.zip
+          tar -xjf sdk.tar.bz2
+          mv "renpy-$RENPY_VERSION-sdk" sdk
+          unzip -q web.zip -d sdk
+
+      - name: Build
+        env:
+          SDL_AUDIODRIVER: dummy
+          SDL_VIDEODRIVER: dummy
+        run: |
+          "$RUNNER_TEMP/sdk/renpy.sh" "$RUNNER_TEMP/sdk/launcher" web_build "$GITHUB_WORKSPACE" --destination "$RUNNER_TEMP/web"
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
