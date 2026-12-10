@@ -1,0 +1,28 @@
+2026-12-10 21:29:31 UTC
+Windows-10-10.0.19045-SP0
+Ren'Py 8.5.3.26051504
+
+Early init took 175 ms
+Loading error handling took 65 ms
+Loading script took 337 ms
+Loading save slot metadata took 63 ms
+Loading persistent took 0 ms
+Running init code took 239 ms
+Loading analysis data took 23 ms
+Analyze and compile ATL took 7 ms
+Reloading save slot metadata took 5 ms
+Dump and make backups took 273 ms
+Cleaning cache took 0 ms
+Making clean stores took 4 ms
+Initial gc took 336 ms
+DPI scale factor: 1.000000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: b"Couldn't load nvlib." (can be ignored)
+Creating interface object took 5 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 125 ms
+Analyze screens took 2 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms

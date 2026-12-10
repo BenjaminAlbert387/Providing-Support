@@ -3,7 +3,6 @@
         "**/*.rpyc": true,
         "**/*.rpa": true,
         "**/*.rpymc": true,
-        "**/cache/": true,
         "game/cache/": true
     }
 }

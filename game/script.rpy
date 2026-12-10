@@ -38,8 +38,6 @@ label start:
     "During the game, you will have the option to 'choose your response' through key points."
 
     play sound "voice_lines/5.mp3"
-    "There are no right or wrong answers, and many options will increase one or more scores while lowering others. That is life!"
-
     play sound "voice_lines/6.mp3"
     "Once you are ready, press left click one more time and the simulated scenario will start!"
 
