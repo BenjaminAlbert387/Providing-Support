@@ -37,7 +37,6 @@ label start:
     play sound "voice_lines/4.mp3"
     "During the game, you will have the option to 'choose your response' through key points."
 
-    play sound "voice_lines/5.mp3"
     play sound "voice_lines/6.mp3"
     "Once you are ready, press left click one more time and the simulated scenario will start!"
 
