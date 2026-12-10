@@ -109,8 +109,8 @@ menu:
     "How do you respond to Person D?"
 
     "Tell Person D that the team needs them to start delivering on their commitments.":
-        $ empathy_score -= 1
-        $ support_score -= 1
+        $ empathy_score += 0
+        $ support_score += 0
         $ accountability_score += 1
 
         play sound "voice_lines/26.mp3"
@@ -134,7 +134,7 @@ menu:
     "Ask how they're doing and give them room to explain.":
         $ empathy_score += 2
         $ support_score += 1
-        $ accountability_score += 0
+        $ accountability_score += 1
 
         play sound "voice_lines/32.mp3"
         y "You don't have to explain anything you're uncomfortable sharing, but I'm concerned about you. How have things been lately?"
@@ -155,9 +155,9 @@ menu:
         y "{i}I still need to understand what happens with the unfinished work, but I don't need to solve that before I've listened.{/i}"
 
     "Avoid discussing it and move straight to the event agenda.":
-        $ empathy_score -= 1
-        $ support_score -= 1
-        $ accountability_score -= 1
+        $ empathy_score += 0
+        $ support_score += 0
+        $ accountability_score += 0
 
         play sound "voice_lines/38.mp3"
         y "We can discuss that another time. Let's get through the agenda first."
@@ -216,7 +216,7 @@ menu:
     "Take all their tasks away immediately so they can focus on their personal situation.":
         $ empathy_score += 1
         $ support_score += 1
-        $ accountability_score -= 1
+        $ accountability_score += 0
 
         play sound "voice_lines/55.mp3"
         y "Don't worry about the event. We'll take everything off your hands and sort it ourselves."
@@ -264,8 +264,8 @@ menu:
 
     "Tell Person D to take a break and return when they can manage everything again.":
         $ empathy_score += 0
-        $ support_score -= 1
-        $ accountability_score -= 1
+        $ support_score += 1
+        $ accountability_score += 0
 
         play sound "voice_lines/68.mp3"
         y "Maybe you should step away until things settle down. Come back when you're able to manage the full workload."
@@ -341,8 +341,8 @@ menu:
 
     "Tell them not to worry about the team and focus only on themselves.":
         $ empathy_score += 1
-        $ support_score += 1
-        $ accountability_score -= 1
+        $ support_score += 0
+        $ accountability_score += 0
 
         play sound "voice_lines/91.mp3"
         y "Don't worry about anyone else. Just focus on yourself until things get better."
@@ -383,9 +383,9 @@ menu:
         y "{i}We're considering Person D's capacity, the other Trustee's workload, and what the event needs. Nobody has to guess what the others can manage.{/i}"
 
     "Tell Person D that they owe the team extra work to make up for falling behind.":
-        $ empathy_score -= 1
-        $ support_score -= 1
-        $ accountability_score += 0
+        $ empathy_score += 0
+        $ support_score += 0
+        $ accountability_score += 1
 
         play sound "voice_lines/102.mp3"
         y "The team has had to cover for you, so it would be fair for you to take on some extra work."
@@ -402,78 +402,50 @@ menu:
         play sound "voice_lines/106.mp3"
         y "{i}It's reasonable to care about fairness, but treating extra work as repayment risks ignoring the circumstances that caused the problem in the first place.{/i}"
 
-        #play sound "voice_lines/107.mp3"
+        play sound "voice_lines/107.mp3"
         y "{i}Fairness doesn't always mean everyone does the same amount of work. It means being transparent about responsibilities and making sure the arrangement is sustainable for everyone.{/i}"
 
-#play sound "voice_lines/108.mp3"
+play sound "voice_lines/108.mp3"
 "The following week, the event preparations continue. The promotional materials are completed, the rota is covered, and the Trustees have a clearer understanding of the remaining work."
 
-#play sound "voice_lines/109.mp3"
+play sound "voice_lines/109.mp3"
 d "I know things weren't ideal recently. I'm going to try to give more notice if I'm struggling in future."
 
-#play sound "voice_lines/110.mp3"
+play sound "voice_lines/110.mp3"
 y "That would help. And if you need to change what you can take on, tell us early so we can plan around it."
 
-#play sound "voice_lines/111.mp3"
+play sound "voice_lines/111.mp3"
 d "I can do that. I don't want people having to guess what's happening."
 
 # Personal endings
-#play sound "voice_lines/112.mp3"
+play sound "voice_lines/112.mp3"
 "Your choices impacted your empathy to others, the level of support and the amount of accountability you provided"
 
 # Empathy
-if empathy_score < 0:
+if empathy_score < 3:
 
-    #play sound "voice_lines/113.mp3"
-    "Your choices suggest that you may not have fully considered how Person D was experiencing their situation."
-    
-    #play sound "voice_lines/114.mp3"
-    "When someone is facing a challenge, it can be easy to make assumptions."
-
-    #play sound "voice_lines/115.mp3"
-    "Advice: Take time to listen before offering solutions."
-
-    #play sound "voice_lines/116.mp3"
-    "Ask open questions, avoid making assumptions about someone's circumstances, and acknowledge their perspective."
-
-elif empathy_score == 0:
-
-    #play sound "voice_lines/117.mp3"
+    play sound "voice_lines/117.mp3"
     "Your choices suggest a mixed approach to understanding Person D's situation." 
     
-    #play sound "voice_lines/118.mp3"
+    play sound "voice_lines/118.mp3"
     "You may have recognised some of their difficulties while overlooking other factors"
 
-    #play sound "voice_lines/119.mp3"
+    play sound "voice_lines/119.mp3"
     "Advice: Try to understand both the practical and emotional aspects of someone's situation."
 
 else:
 
-    #play sound "voice_lines/120.mp3"
+    play sound "voice_lines/120.mp3"
     "Your choices suggest that you made an effort to understand Person D's perspective and recognise the challenges they were experiencing."
 
-    #play sound "voice_lines/121.mp3"
+    play sound "voice_lines/121.mp3"
     "Advice: Continue listening without judgement and acknowledging people's experiences."
 
-    #play sound "voice_lines/122.mp3"
+    play sound "voice_lines/122.mp3"
     "Remember that empathy does not require you to agree with every decision someone makes."
 
 # Support
-if support_score < 0:
-
-    #play sound "voice_lines/123.mp3"
-    "Your choices suggest that the support offered to Person D may not have fully addressed their needs."
-
-    #play sound "voice_lines/124.mp3"
-    "Dismissing difficulties or leaving someone to manage everything alone can make an already challenging situation harder."
-
-    play sound "voice_lines/125.mp3"
-    "Advice: Ask what support would be useful before deciding what to do."
-
-    play sound "voice_lines/126.mp3"
-    "Explore practical options and agree on realistic next steps."
-
-elif support_score == 0:
+if support_score < 3:
 
     play sound "voice_lines/127.mp3"
     "Your choices suggest that you recognised the need to support Person D, but there may have been uncertainty about the most appropriate way to help."
@@ -492,57 +464,45 @@ else:
     play sound "voice_lines/131.mp3"
     "Advice: Continue offering practical help while involving the person in decisions about their own situation."
 
-    #play sound "voice_lines/132.mp3"
+    play sound "voice_lines/132.mp3"
     "Agree on clear next steps, respect their preferences and check whether the support is working."
 
 # Accountability
-if accountability_score < 0:
+if accountability_score == 0:
 
-    #play sound "voice_lines/133.mp3"
-    "Your choices suggest that responsibilities or expectations may not have been addressed clearly enough."
-
-    #play sound "voice_lines/134.mp3"
-    "Avoiding a difficult conversation or failing to follow up can create uncertainty and affect other people in the charity."
-
-    #play sound "voice_lines/135.mp3"
-    "Advice: Be honest about what can realistically be achieved."
-
-    #play sound "voice_lines/136.mp3"
-    "Accountability should address the situation fairly without blaming someone for experiencing difficulties."
-
-elif accountability_score == 0:
-
-    #play sound "voice_lines/137.mp3"
+    play sound "voice_lines/137.mp3"
     "Your choices suggest that you attempted to balance understanding Person D's circumstances with maintaining their responsibilities."
 
-    #play sound "voice_lines/138.mp3"
+    play sound "voice_lines/138.mp3"
     "Advice: Combine understanding with clear communication. Agree on achievable commitments and identify any adjustments that may be needed."
 
-    #play sound "voice_lines/139.mp3"
+    play sound "voice_lines/139.mp3"
     "Supporting someone and maintaining accountability can work together."
 
 else:
     
-    #play sound "voice_lines/140.mp3"
+    play sound "voice_lines/140.mp3"
     "Your choices suggest that you considered both Person D's circumstances and the responsibilities involved."
 
-    #play sound "voice_lines/141.mp3"
+    play sound "voice_lines/141.mp3"
     "Advice: Continue setting clear, realistic expectations and following through on agreed actions."
 
-    #play sound "voice_lines/142.mp3"
+    play sound "voice_lines/142.mp3"
     "As a trustee, remember that accountability is about responsible decision-making and learning, not simply assigning blame."
 
-#play sound "voice_lines/143.mp3"
+play sound "voice_lines/143.mp3"
 y "{i}I can't know exactly how things will go from here. Person D may need more support in the future, and the team may face another difficult deadline.{/i}"
 
-#play sound "voice_lines/144.mp3"
+play sound "voice_lines/144.mp3"
 y "{i}But we have a better approach now: listen before assuming, agree on realistic commitments, and communicate changes before they become emergencies.{/i}"
 
-#play sound "voice_lines/145.mp3"
+play sound "voice_lines/145.mp3"
 y "{i}Human-centred leadership doesn't mean removing every difficulty from someone's life. It means treating people with dignity while making thoughtful decisions about the responsibilities we share.{/i}"
 
-#play sound "voice_lines/146.mp3"
+play sound "voice_lines/146.mp3"
 "You close the task tracker."
 
-#play sound "voice_lines/147.mp3"
+play sound "voice_lines/147.mp3"
 y "{i}And perhaps next time, we can organise an event without discovering three new problems in the final week. I remain cautiously optimistic.{/i}"
+
+"All simulated scenarios completed!"
