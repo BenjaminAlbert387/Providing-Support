@@ -468,7 +468,7 @@ else:
     "Agree on clear next steps, respect their preferences and check whether the support is working."
 
 # Accountability
-if accountability_score == 0:
+if accountability_score < 3:
 
     play sound "voice_lines/137.mp3"
     "Your choices suggest that you attempted to balance understanding Person D's circumstances with maintaining their responsibilities."
